@@ -5,6 +5,7 @@ import { updateSettings, useSettings } from '../hooks/useAppData';
 import { WEEKDAY_SHORT } from '../domain/dates';
 import type { Theme, Weekday } from '../domain/types';
 import { MinusIcon, PlusIcon } from '../components/icons';
+import { AboutYouCard } from '../components/AboutYouCard';
 import { SyncCard } from '../components/SyncCard';
 import { BackupCard } from '../components/BackupCard';
 import { ExportCard } from '../components/ExportCard';
@@ -53,6 +54,10 @@ export function SettingsScreen() {
 
       <Section title="Backup & sync">
         <SyncCard />
+      </Section>
+
+      <Section title="About you">
+        <AboutYouCard settings={settings} />
       </Section>
 
       <Section title="Appearance">

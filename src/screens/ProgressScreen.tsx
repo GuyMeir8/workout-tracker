@@ -27,6 +27,7 @@ import {
 import { useProgressRange } from '../hooks/useProgressRange';
 import type { Exercise, WorkoutTemplate } from '../domain/types';
 import { ExerciseLineChart, PeriodBars, TrainingCalendar } from '../components/charts';
+import { CaloriesCard } from '../components/CaloriesCard';
 import { LinkRow, PageHeader, SectionTitle, Segmented } from '../components/ui';
 import { ChevronIcon } from '../components/icons';
 
@@ -53,13 +54,14 @@ export function ProgressScreen() {
   const [range, setRange] = useProgressRange();
   const today = todayKey();
   const data = useLiveQuery(async () => {
-    const [sessions, templates, exercises, activities, weights, steps] = await Promise.all([
+    const [sessions, templates, exercises, activities, weights, steps, settings] = await Promise.all([
       db.sessions.toArray(),
       db.templates.toArray(),
       db.exercises.toArray(),
       db.activities.toArray(),
       db.weights.toArray(),
       db.steps.toArray(),
+      db.settings.get('settings'),
     ]);
     return {
       sessions: countedSessions(sessions),
@@ -68,6 +70,7 @@ export function ProgressScreen() {
       activities: activities.filter((a) => !a.deletedAt),
       weight: currentWeight(weights),
       steps,
+      settings,
     };
   });
   if (!data) return null;
@@ -216,10 +219,26 @@ export function ProgressScreen() {
         <span className="block text-xs text-muted">Times for 5 km, 10 km… and your longest run</span>
       </LinkRow>
 
-      <SectionTitle>{`${data.activities.length ? 'Training' : 'Workouts'} per ${unit}`}</SectionTitle>
-      <div className="rounded-2xl bg-surface p-4">
-        <PeriodBars key={`${range}-${unit}`} bars={periodCounts(byDate, activitiesByDate, from, today, unit)} unit={unit} />
-      </div>
+      <SectionTitle>Calories burned</SectionTitle>
+      <CaloriesCard
+        settings={data.settings}
+        weight={weight}
+        sessions={data.sessions}
+        activities={data.activities}
+        steps={data.steps}
+        from={from}
+        today={today}
+      />
+
+      {/* Short periods have no bar chart: the calendar already shows single days. */}
+      {unit !== 'day' && (
+        <>
+          <SectionTitle>{`${data.activities.length ? 'Training' : 'Workouts'} per ${unit}`}</SectionTitle>
+          <div className="rounded-2xl bg-surface p-4">
+            <PeriodBars key={`${range}-${unit}`} bars={periodCounts(byDate, activitiesByDate, from, today, unit)} unit={unit} />
+          </div>
+        </>
+      )}
 
       <SectionTitle>Calendar</SectionTitle>
       <div className="rounded-2xl bg-surface p-4">

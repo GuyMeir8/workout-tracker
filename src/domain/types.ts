@@ -198,6 +198,14 @@ export type Theme = 'dark' | 'light';
 /** 0 = Sunday ... 6 = Saturday (same as `Date.getDay()`). */
 export type Weekday = 0 | 1 | 2 | 3 | 4 | 5 | 6;
 
+export type Sex = 'male' | 'female';
+
+/** An age and the day it was typed in, so it can go up by itself. */
+export interface AgeEntry {
+  years: number;
+  on: DateKey;
+}
+
 export interface Settings {
   id: 'settings';
   /** Template ids in rotation order, without duplicates. */
@@ -217,5 +225,9 @@ export interface Settings {
   supersetTraining?: boolean;
   /** Short rest between the exercises of a superset (default 30 s). */
   supersetRestSec?: number;
+  /** About you (all optional). */
+  sex?: Sex;
+  heightCm?: number;
+  age?: AgeEntry;
   updatedAt: Timestamp;
 }

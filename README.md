@@ -39,6 +39,10 @@ unilateral exercises), add one step (default 1 rep / 5 s) to the last set
 below the highest value: 4,4,4 → 4,4,5 → 4,5,5 → 5,5,5. Otherwise keep the
 target. Targets can always be edited by hand.
 
+**Calories.** Progress shows an estimated daily burn (`domain/calories.ts`):
+resting burn (Mifflin-St Jeor) × 1.4, plus steps, workouts and activities on
+top of resting. Shown as a ±12% range; needs sex, height, age and weight.
+
 ## Backup & sync
 
 Settings → **Sign in with Google** backs everything up to Firebase (project
