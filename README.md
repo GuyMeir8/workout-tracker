@@ -39,9 +39,13 @@ unilateral exercises), add one step (default 1 rep / 5 s) to the last set
 below the highest value: 4,4,4 → 4,4,5 → 4,5,5 → 5,5,5. Otherwise keep the
 target. Targets can always be edited by hand.
 
-**Calories.** Progress shows an estimated daily burn (`domain/calories.ts`):
-resting burn (Mifflin-St Jeor) × 1.4, plus steps, workouts and activities on
-top of resting. Shown as a ±12% range; needs sex, height, age and weight.
+**Calories.** Progress shows an estimated daily burn (`domain/calories.ts`),
+built from separate parts, each with its own likely error: resting burn
+(Mifflin-St Jeor), sitting and digesting (+25%, measured without steps),
+standing and chores (+15%), steps, workouts and activities. A Friday or
+Saturday without steps counts as 5,000. Workouts are
+counted rep by rep from the logged sets (`domain/workoutEnergy.ts`). Sources
+are in the comments of both files. Needs sex, height, age and weight.
 
 ## Backup & sync
 

@@ -226,6 +226,8 @@ export function ProgressScreen() {
         sessions={data.sessions}
         activities={data.activities}
         steps={data.steps}
+        exercises={exercises}
+        templates={templates}
         from={from}
         today={today}
       />
