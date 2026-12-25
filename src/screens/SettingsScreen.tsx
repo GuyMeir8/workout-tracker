@@ -187,7 +187,7 @@ export function SettingsScreen() {
       <Section title="Superset training">
         <SwitchRow
           label="Superset training"
-          hint="Run first, supersets and negatives with a guided countdown"
+          hint="Supersets and negatives with a guided countdown"
           checked={!!settings.supersetTraining}
           onChange={(supersetTraining) => updateSettings({ supersetTraining })}
         />
@@ -219,8 +219,8 @@ export function SettingsScreen() {
               </span>
             </div>
             <p className="mt-2 text-xs text-muted">
-              Set these up when you edit a workout (start with a run, superset with the exercise above) and in the
-              exercise library (negatives).
+              Set these up when you edit a workout (superset with the exercise above) and in the exercise library
+              (negatives).
             </p>
           </>
         )}

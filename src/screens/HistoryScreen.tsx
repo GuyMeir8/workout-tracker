@@ -2,6 +2,7 @@ import { useNavigate } from 'react-router';
 import { useLiveQuery } from 'dexie-react-hooks';
 import { format, isSameMonth, parseISO } from 'date-fns';
 import { db } from '../db/db';
+import { loadActivities } from '../db/log';
 import { loggedSetCount } from '../domain/session';
 import { sessionCountsAsDone } from '../domain/rotation';
 import { activitySummary } from '../domain/activities';
@@ -20,10 +21,10 @@ export function HistoryScreen() {
     const [sessions, templates, activities] = await Promise.all([
       db.sessions.toArray(),
       db.templates.toArray(),
-      db.activities.toArray(),
+      loadActivities(),
     ]);
     return {
-      activities: activities.filter((a) => !a.deletedAt),
+      activities,
       sessions: sessions
         .filter((s) => !s.deletedAt && (s.status === 'in_progress' || sessionCountsAsDone(s)))
         .sort((a, b) => (a.startedAt < b.startedAt ? 1 : -1)),

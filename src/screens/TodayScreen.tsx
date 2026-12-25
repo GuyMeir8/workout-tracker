@@ -4,6 +4,7 @@ import { useNavigate } from 'react-router';
 import { format, parseISO } from 'date-fns';
 import { Pencil } from 'lucide-react';
 import { db } from '../db/db';
+import { loadActivities } from '../db/log';
 import { activitySummary, activityType, STRENGTH_CARD, todayCards } from '../domain/activities';
 import { weightId } from '../domain/weight';
 import { WeightSheet } from './WeightScreen';
@@ -90,7 +91,7 @@ export function TodayScreen() {
   const today = todayKey();
   const extras = useLiveQuery(async () => {
     const [activities, weight, steps] = await Promise.all([
-      db.activities.toArray(),
+      loadActivities(),
       db.weights.get(weightId(today)),
       db.steps.get(stepsId(today)),
     ]);

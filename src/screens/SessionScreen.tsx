@@ -29,7 +29,6 @@ import { HoldTimer } from '../components/HoldTimer';
 import { NotesField } from '../components/NotesField';
 import { RestTimerBar } from '../components/RestTimerBar';
 import { loadRest, saveRest } from '../lib/restTimerStore';
-import { RunCard } from '../components/RunCard';
 import { NegativesGuide } from '../components/NegativesGuide';
 import { NegTargetEditor } from '../components/NegTargetEditor';
 import { negativesOf, negTargetForSet } from '../domain/negatives';
@@ -198,8 +197,6 @@ export function SessionScreen() {
       </header>
 
       <div className="animate-rise-in mt-4 space-y-3">
-        {template?.startWithRun && <RunCard session={session} />}
-
         {/* Warm-up */}
         {warmup.length > 0 && (
           <section className="rounded-3xl bg-surface">

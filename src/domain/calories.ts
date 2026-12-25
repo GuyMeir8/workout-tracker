@@ -359,7 +359,7 @@ export function estimateCalories(opts: {
       key: 'steps',
       icon: 'walk',
       name: 'Everyday steps',
-      detail: `${formatSteps(roundTo(perDay.steps, 100))} a day, without logged runs and walks`,
+      detail: `${formatSteps(roundTo(perDay.steps, 100))} a day, without those of logged activities`,
       kcal: walking,
       error: combine([walking * STEPS_ERR, stepsKcal(perDay.error, body)]),
     },

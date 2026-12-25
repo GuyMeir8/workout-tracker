@@ -3,6 +3,7 @@ import { Navigate, useNavigate, useParams } from 'react-router';
 import { useLiveQuery } from 'dexie-react-hooks';
 import { format, parseISO } from 'date-fns';
 import { db } from '../db/db';
+import { loadActivities } from '../db/log';
 import { todayKey } from '../domain/dates';
 import { formatResult } from '../domain/session';
 import { activitySummary, activityType } from '../domain/activities';
@@ -48,7 +49,7 @@ function RangePicker({ value, onChange }: { value: ProgressRange; onChange: (r: 
   return <Segmented value={value} options={RANGE_OPTIONS} onChange={onChange} />;
 }
 
-/** The Progress tab: exercises, weight and running links, workouts per period and the calendar. */
+/** The Progress tab: exercises, weight and steps links, workouts per period and the calendar. */
 export function ProgressScreen() {
   const navigate = useNavigate();
   const [range, setRange] = useProgressRange();
@@ -58,7 +59,7 @@ export function ProgressScreen() {
       db.sessions.toArray(),
       db.templates.toArray(),
       db.exercises.toArray(),
-      db.activities.toArray(),
+      loadActivities(),
       db.weights.toArray(),
       db.steps.toArray(),
       db.settings.get('settings'),
@@ -67,7 +68,7 @@ export function ProgressScreen() {
       sessions: countedSessions(sessions),
       templates,
       exercises,
-      activities: activities.filter((a) => !a.deletedAt),
+      activities,
       weight: currentWeight(weights),
       steps,
       settings,
@@ -98,7 +99,6 @@ export function ProgressScreen() {
   ].sort((a, b) => b.n - a.n || a.name.localeCompare(b.name));
   const total = sessions.length + activities.length;
   const unit = barUnitFor(from, today);
-  const runs = activities.filter((a) => a.typeId === 'run').length;
 
   const describe = (date: string) => {
     const names = [
@@ -209,15 +209,6 @@ export function ProgressScreen() {
           </LinkRow>
         );
       })()}
-
-      <SectionTitle>Running</SectionTitle>
-      <LinkRow
-        onClick={() => navigate('/progress/running')}
-        detail={runs ? `${runs} run${runs === 1 ? '' : 's'}` : 'No runs'}
-      >
-        <span className="block font-medium">Running progress</span>
-        <span className="block text-xs text-muted">Times for 5 km, 10 km… and your longest run</span>
-      </LinkRow>
 
       <SectionTitle>Calories burned</SectionTitle>
       <CaloriesCard

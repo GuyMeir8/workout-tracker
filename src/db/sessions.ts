@@ -42,31 +42,8 @@ export async function discardSession(id: ID): Promise<void> {
   if (run && !run.deletedAt) await db.activities.update(run.id, { deletedAt: nowIso(), updatedAt: nowIso() });
 }
 
-/** Id of the run logged on a workout's Run card (superset training). */
-export const sessionRunId = (sessionId: ID) => `run-${sessionId}`;
-
-/** Saves the run logged on a workout's Run card as a normal running activity. */
-export async function saveSessionRun(session: Session, km: number | null, durationSec: number): Promise<void> {
-  const id = sessionRunId(session.id);
-  const now = nowIso();
-  const old = await db.activities.get(id);
-  await db.activities.put({
-    id,
-    createdAt: old?.createdAt ?? now,
-    updatedAt: now,
-    deletedAt: null,
-    date: session.date,
-    typeId: 'run',
-    durationSec,
-    data: km ? { ...(old?.data ?? {}), distanceKm: km } : {},
-    notes: old?.notes,
-  });
-}
-
-export async function deleteSessionRun(sessionId: ID): Promise<void> {
-  const now = nowIso();
-  await db.activities.update(sessionRunId(sessionId), { deletedAt: now, updatedAt: now });
-}
+/** Id of a run logged inside a workout, from before running was removed. */
+const sessionRunId = (sessionId: ID) => `run-${sessionId}`;
 
 /**
  * Saves the end-of-workout review: writes the chosen next targets into the

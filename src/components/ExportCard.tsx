@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { db } from '../db/db';
+import { loadActivities } from '../db/log';
 import { downloadFile } from '../db/edit';
 import { activitiesCsv, stepsCsv, weightsCsv, workoutsCsv } from '../domain/csv';
 import { todayKey } from '../domain/dates';
@@ -22,7 +23,7 @@ async function build(kind: Kind): Promise<string> {
     ]);
     return workoutsCsv(sessions, exercises, templates);
   }
-  if (kind === 'activities') return activitiesCsv(await db.activities.toArray());
+  if (kind === 'activities') return activitiesCsv(await loadActivities());
   if (kind === 'steps') return stepsCsv(await db.steps.toArray());
   return weightsCsv(await db.weights.toArray());
 }

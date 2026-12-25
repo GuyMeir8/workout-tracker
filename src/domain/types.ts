@@ -94,7 +94,7 @@ export interface WorkoutTemplate extends Entity {
   name: string;
   warmup: WarmupItem[];
   exercises: TemplateExercise[];
-  /** Superset training: the workout starts with a run, logged on the workout screen. */
+  /** No longer used (running was removed); older data may still have it. */
   startWithRun?: boolean;
 }
 
@@ -156,7 +156,7 @@ export interface Session extends Entity {
 
 /**
  * A non-strength activity. `typeId` refers to an activity type defined in
- * code (running, yoga, ...); type-specific values live in `data` so new
+ * code (walking, yoga, ...); type-specific values live in `data` so new
  * types need no schema change.
  */
 export interface Activity extends Entity {
@@ -215,13 +215,13 @@ export interface Settings {
   /** Start the rest timer automatically after each set (default on). */
   restTimerAuto?: boolean;
   theme: Theme;
-  /** Running progress: distances to compare times on, and the start of the longest-run period. */
+  /** No longer used (running was removed); older data may still have it. */
   running?: { distances: number[]; longestSince: DateKey | null; /** Distance last looked at. */ selected?: number };
   /** Cards on the Today screen, in order: 'strength' or an activity type id. Default: strength + yoga. */
   todayCards?: string[];
   /** The user's own activity types, e.g. Bouldering. Kept after their card is removed, for history. */
   customActivities?: CustomActivityType[];
-  /** Superset training options: run first, supersets, negatives (off by default). */
+  /** Superset training options: supersets, negatives (off by default). */
   supersetTraining?: boolean;
   /** Short rest between the exercises of a superset (default 30 s). */
   supersetRestSec?: number;

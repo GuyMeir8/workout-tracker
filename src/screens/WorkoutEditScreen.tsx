@@ -338,20 +338,6 @@ export function WorkoutEditScreen() {
           }
         />
       </div>
-      {(superset || t.startWithRun) && (
-        <div className="mt-2">
-          <SwitchRow
-            label="Start with a run"
-            hint="A Run card at the top of the workout for distance and time"
-            checked={!!t.startWithRun}
-            onChange={(on) =>
-              change(({ startWithRun: _drop, ...x }) =>
-                on ? { ...x, startWithRun: true } : x,
-              )
-            }
-          />
-        </div>
-      )}
 
       <SectionTitle>Warm-up</SectionTitle>
       {t.warmup.length === 0 && (

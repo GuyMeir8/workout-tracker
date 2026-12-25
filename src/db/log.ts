@@ -2,9 +2,15 @@ import { db } from './db';
 import { newId, nowIso } from '../domain/ids';
 import { weightId } from '../domain/weight';
 import { stepsId } from '../domain/steps';
+import { shownActivities } from '../domain/activities';
 import type { Activity, DateKey, ID } from '../domain/types';
 
 export type ActivityInput = Pick<Activity, 'date' | 'typeId' | 'durationSec' | 'data' | 'notes'>;
+
+/** Every activity the app shows. */
+export async function loadActivities(): Promise<Activity[]> {
+  return shownActivities(await db.activities.toArray());
+}
 
 /** Creates (no id) or updates an activity; returns its id. */
 export async function saveActivity(input: ActivityInput, id?: ID): Promise<ID> {

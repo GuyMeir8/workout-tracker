@@ -34,13 +34,6 @@ function distanceDetails(a: Pick<Activity, 'durationSec' | 'data'>): string[] {
 /** Built-in types. The user's own types (e.g. Bouldering) live in settings, see registerCustomActivityTypes. */
 export const ACTIVITY_TYPES: ActivityType[] = [
   {
-    id: 'run',
-    name: 'Running',
-    icon: 'run',
-    fields: [DISTANCE],
-    details: distanceDetails,
-  },
-  {
     id: 'walk',
     name: 'Walking',
     icon: 'walk',
@@ -63,6 +56,17 @@ export const ACTIVITY_TYPES: ActivityType[] = [
   },
 ];
 
+/** No longer offered or shown. Old entries stay stored: the cloud backup is shared with another app that still uses them. */
+const RETIRED_TYPES: ActivityType[] = [
+  {
+    id: 'run',
+    name: 'Running',
+    icon: 'run',
+    fields: [DISTANCE],
+    details: distanceDetails,
+  },
+];
+
 let custom: ActivityType[] = [];
 
 export function customToType(c: CustomActivityType): ActivityType {
@@ -80,13 +84,18 @@ export function registerCustomActivityTypes(list: readonly CustomActivityType[] 
   custom = (list ?? []).filter((c) => !ACTIVITY_TYPES.some((t) => t.id === c.id)).map(customToType);
 }
 
-/** Built-in types followed by the user's own. */
+/** Activities to show: not deleted, and not of a type that was removed from the app. */
+export function shownActivities(list: readonly Activity[]): Activity[] {
+  return list.filter((a) => !a.deletedAt && !RETIRED_TYPES.some((t) => t.id === a.typeId));
+}
+
+/** The types to choose from: built-in ones followed by the user's own. */
 export function allActivityTypes(): ActivityType[] {
   return [...ACTIVITY_TYPES, ...custom];
 }
 
 export function activityType(id: string): ActivityType {
-  return allActivityTypes().find((t) => t.id === id) ?? { id, name: 'Activity', icon: 'activity', fields: [], details: () => [] };
+  return [...allActivityTypes(), ...RETIRED_TYPES].find((t) => t.id === id) ?? { id, name: 'Activity', icon: 'activity', fields: [], details: () => [] };
 }
 
 // ---------------------------------------------------------------------------

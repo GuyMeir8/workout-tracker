@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import { useBlocker, useParams, useSearchParams } from "react-router";
 import { useLiveQuery } from "dexie-react-hooks";
 import { db } from "../db/db";
-import { deleteActivity, saveActivity } from "../db/log";
+import { deleteActivity, loadActivities, saveActivity } from "../db/log";
 import { todayKey } from "../domain/dates";
 import {
   activityType,
@@ -45,7 +45,7 @@ const parseNum = (s: string) => Number(s.replace(",", "."));
 const inputClass =
   "h-12 w-full min-w-0 rounded-xl border border-edge bg-surface-2 px-3 text-base placeholder:text-muted focus:border-accent focus:outline-none";
 
-/** Log a new activity (`/activity/new?type=run`) or edit one (`/activity/:id`). */
+/** Log a new activity (`/activity/new?type=yoga`) or edit one (`/activity/:id`). */
 export function ActivityScreen() {
   const { id } = useParams();
   const [params] = useSearchParams();
@@ -60,7 +60,7 @@ export function ActivityScreen() {
   const lastFields = useLiveQuery(async () => {
     if (!isNew) return {};
     const out: Record<string, Record<string, string>> = {};
-    const all = (await db.activities.toArray()).filter((a) => !a.deletedAt);
+    const all = await loadActivities();
     all.sort((a, b) => (a.date + a.createdAt < b.date + b.createdAt ? -1 : 1));
     for (const a of all) {
       for (const [k, v] of Object.entries(a.data)) {
@@ -80,7 +80,9 @@ export function ActivityScreen() {
 
   useEffect(() => {
     if (draft || existing === undefined || lastFields === undefined) return;
-    const typeId = activityType(params.get("type") ?? "run").id;
+    const types = allActivityTypes();
+    const typeId = (types.find((t) => t.id === params.get("type")) ?? types[0])
+      .id;
     const start =
       existing ??
       ({

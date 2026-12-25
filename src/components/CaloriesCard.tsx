@@ -110,7 +110,7 @@ export function CaloriesCard({
         <details className="mt-4 rounded-xl border border-edge px-3">
           <summary className="flex h-11 cursor-pointer items-center text-sm font-medium">How this is worked out</summary>
           <ul className="list-disc space-y-2 pb-3 pl-4 text-xs">
-            <li>Nothing counts twice: the resting and sitting parts have no walking in them, and steps from logged runs, walks and ball games are taken off your daily steps.</li>
+            <li>Nothing counts twice: the resting and sitting parts have no walking in them, and steps from logged activities such as walks and ball games are taken off your daily steps.</li>
             <li>Workouts count every rep, second held, side and warm-up you logged. Push-ups, squats and heel raises use lab measurements; the other exercises are estimated from those, so they are less certain.</li>
             <li>Longer rests add very little: recovering from a set is already part of its reps.</li>
             <li>Yoga goes by the style you logged. Iyengar uses a measured 90-minute practice.</li>
